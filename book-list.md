@@ -1,0 +1,5 @@
+- Modern Structured Analysis by Edward Yourdon
+- The Practical Guide To Structured Systems Design by Meilir Page-Jones
+- Developing Structured Systems by Brian Dickinson
+- Principles of Information Systems Analysis And Design by Harlan D. Mills, Richard C. Linger, Alan R. Hevner
+- The Systems Programming Series Structured Programming Theory and Practice by R. C. Linger, H. D. Mills, B. I. Witt.
