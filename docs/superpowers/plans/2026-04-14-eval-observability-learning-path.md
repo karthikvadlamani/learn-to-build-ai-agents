@@ -4,7 +4,7 @@
 
 **Goal:** Set up the project infrastructure (repo, GitHub Pages blog, folder structure) and implement the build phase of each of the 6 learning loops, progressing from a single LLM API call to a full observability dashboard.
 
-**Architecture:** Each loop lives in its own directory with code, logs/traces, and a blog post. A shared `utils/` module provides logging and tracing helpers that compound across loops. GitHub Pages serves the blog from the `blog/` directory using Jekyll's built-in Markdown rendering.
+**Architecture:** Each loop lives in its own directory with code, logs/traces, and a blog post. A shared `utils/` module provides logging and tracing helpers that compound across loops. GitHub Pages serves the blog from the `docs/` directory using Jekyll's built-in Markdown rendering.
 
 **Tech Stack:** Python 3.10+, Anthropic SDK, ChromaDB (Loop 4), Streamlit (Loop 6), GitHub Pages + Jekyll for blog
 
@@ -16,8 +16,8 @@
 - Create: `README.md`
 - Create: `.gitignore`
 - Create: `requirements.txt`
-- Create: `blog/_config.yml`
-- Create: `blog/index.md`
+- Create: `docs/_config.yml`
+- Create: `docs/index.md`
 - Create: `anki/.gitkeep`
 - Create: loop directories with `.gitkeep` files
 
@@ -91,7 +91,7 @@ Each loop builds on the last:
 
 I write about each loop as I complete it — what I learned, what I built, and what surprised me.
 
-Read the posts in the [blog](blog/).
+Read the posts in the [blog](docs/).
 
 ## Background
 
@@ -110,14 +110,14 @@ loop-4-rag-agent/
 loop-5-eval-pipeline/
 loop-6-observability/
 anki/
-blog/
+docs/
 ```
 
 Each loop directory gets an empty `.gitkeep` file to preserve the structure in git.
 
 - [ ] **Step 0.6: Set up GitHub Pages blog**
 
-Create `blog/_config.yml`:
+Create `docs/_config.yml`:
 
 ```yaml
 title: "Learning Agent Engineering"
@@ -126,7 +126,7 @@ theme: minima
 baseurl: "/learn-to-build-ai-agents"
 ```
 
-Create `blog/index.md`:
+Create `docs/index.md`:
 
 ```markdown
 ---
@@ -152,7 +152,7 @@ After pushing, enable GitHub Pages in the repo settings (Settings > Pages > Sour
 - [ ] **Step 0.8: Commit initial project setup**
 
 ```bash
-git add README.md .gitignore requirements.txt blog/ anki/ loop-1-llm-api/ loop-2-tool-calling/ loop-3-simple-agent/ loop-4-rag-agent/ loop-5-eval-pipeline/ loop-6-observability/ 7-skills-to-build-ai-agents.md book-list.md docs/
+git add README.md .gitignore requirements.txt docs/ anki/ loop-1-llm-api/ loop-2-tool-calling/ loop-3-simple-agent/ loop-4-rag-agent/ loop-5-eval-pipeline/ loop-6-observability/ 7-skills-to-build-ai-agents.md book-list.md docs/
 git commit -m "chore: initial project setup with folder structure, blog config, and README"
 git push
 ```
@@ -324,7 +324,7 @@ User imports these into Anki manually.
 
 - [ ] **Step 1.8: Write blog post draft**
 
-Create `blog/loop-1-llm-api.md`:
+Create `docs/loop-1-llm-api.md`:
 
 ```markdown
 ---
@@ -344,7 +344,7 @@ date: 2026-04-XX
 - [ ] **Step 1.9: Commit Loop 1**
 
 ```bash
-git add loop-1-llm-api/ anki/loop-1-llm-api.md blog/loop-1-llm-api.md
+git add loop-1-llm-api/ anki/loop-1-llm-api.md docs/loop-1-llm-api.md
 git commit -m "feat: loop 1 — single LLM API call with latency, token, and response logging"
 git push
 ```
@@ -682,7 +682,7 @@ Create `anki/loop-2-tool-calling.md`:
 
 - [ ] **Step 2.8: Write blog post draft and commit**
 
-Create `blog/loop-2-tool-calling.md`:
+Create `docs/loop-2-tool-calling.md`:
 
 ```markdown
 ---
@@ -695,7 +695,7 @@ date: 2026-04-XX
 ```
 
 ```bash
-git add loop-2-tool-calling/ anki/loop-2-tool-calling.md blog/loop-2-tool-calling.md
+git add loop-2-tool-calling/ anki/loop-2-tool-calling.md docs/loop-2-tool-calling.md
 git commit -m "feat: loop 2 — tool calling with schema design and accuracy scoring"
 git push
 ```
@@ -952,7 +952,7 @@ Create `anki/loop-3-simple-agent.md`:
 
 - [ ] **Step 3.7: Write blog post draft and commit**
 
-Create `blog/loop-3-simple-agent.md`:
+Create `docs/loop-3-simple-agent.md`:
 
 ```markdown
 ---
@@ -965,7 +965,7 @@ date: 2026-04-XX
 ```
 
 ```bash
-git add loop-3-simple-agent/ anki/loop-3-simple-agent.md blog/loop-3-simple-agent.md
+git add loop-3-simple-agent/ anki/loop-3-simple-agent.md docs/loop-3-simple-agent.md
 git commit -m "feat: loop 3 — multi-step agent with structured tracing"
 git push
 ```
@@ -1401,7 +1401,7 @@ Create `anki/loop-4-rag-agent.md`:
 **A:** Too large → relevant info gets diluted by surrounding text. Too small → you lose context needed to understand the information. The right size depends on your documents and queries.
 ```
 
-Create `blog/loop-4-rag-agent.md`:
+Create `docs/loop-4-rag-agent.md`:
 
 ```markdown
 ---
@@ -1414,7 +1414,7 @@ date: 2026-04-XX
 ```
 
 ```bash
-git add loop-4-rag-agent/ anki/loop-4-rag-agent.md blog/loop-4-rag-agent.md requirements.txt
+git add loop-4-rag-agent/ anki/loop-4-rag-agent.md docs/loop-4-rag-agent.md requirements.txt
 git commit -m "feat: loop 4 — RAG agent with retrieval precision/recall evaluation"
 git push
 ```
@@ -1740,7 +1740,7 @@ Create `anki/loop-5-eval-pipeline.md`:
 **A:** A curated set of test cases with known-correct answers that you run your agent against to measure quality. It's your ground truth for evaluation.
 ```
 
-Create `blog/loop-5-eval-pipeline.md`:
+Create `docs/loop-5-eval-pipeline.md`:
 
 ```markdown
 ---
@@ -1753,7 +1753,7 @@ date: 2026-04-XX
 ```
 
 ```bash
-git add loop-5-eval-pipeline/ anki/loop-5-eval-pipeline.md blog/loop-5-eval-pipeline.md
+git add loop-5-eval-pipeline/ anki/loop-5-eval-pipeline.md docs/loop-5-eval-pipeline.md
 git commit -m "feat: loop 5 — automated eval pipeline with keyword, heuristic, and LLM-as-judge scoring"
 git push
 ```
@@ -2061,7 +2061,7 @@ Create `anki/loop-6-observability.md`:
 **A:** The ability to go from an aggregate metric (e.g., "success rate dropped") to the specific trace of a single failing request to see exactly which step went wrong. This is how you debug production issues.
 ```
 
-Create `blog/loop-6-observability.md`:
+Create `docs/loop-6-observability.md`:
 
 ```markdown
 ---
@@ -2074,7 +2074,7 @@ date: 2026-04-XX
 ```
 
 ```bash
-git add loop-6-observability/ anki/loop-6-observability.md blog/loop-6-observability.md requirements.txt
+git add loop-6-observability/ anki/loop-6-observability.md docs/loop-6-observability.md requirements.txt
 git commit -m "feat: loop 6 — streamlit observability dashboard with traces, scorecards, and API logs"
 git push
 ```
@@ -2085,11 +2085,11 @@ git push
 
 **Files:**
 - Modify: `README.md` (add completion status)
-- Modify: `blog/index.md` (add links to all posts)
+- Modify: `docs/index.md` (add links to all posts)
 
 - [ ] **Step 7.1: Update blog index with links to all posts**
 
-Update `blog/index.md`:
+Update `docs/index.md`:
 
 ```markdown
 ---
@@ -2129,7 +2129,7 @@ Add to the bottom of `README.md`:
 - [ ] **Step 7.3: Final commit**
 
 ```bash
-git add README.md blog/index.md
+git add README.md docs/index.md
 git commit -m "docs: update README and blog index with all loop links"
 git push
 ```

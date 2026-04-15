@@ -21,7 +21,7 @@ Each loop builds on the last:
 
 I write about each loop as I complete it -- what I learned, what I built, and what surprised me.
 
-Read the posts in the [blog](blog/).
+Read the posts in the [blog](docs/).
 
 ## Background
 
